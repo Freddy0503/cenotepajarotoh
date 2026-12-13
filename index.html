@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parque Ecoturístico Cenote Pájaro Toh · Tecoh, Yucatán</title>
+<meta name="description" content="Parque ecoturístico en Tecoh, Yucatán: tres albercas en plena selva, cenote, restaurante, palapas y hamacas. Ideal para venir en familia.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --selva:#163d24; --hoja:#2f7d3a; --lima:#a6d36b; --papaya:#ff7a3d; --sol:#ffc93c;
+    --crema:#fbf3e2; --papel:#fffaf0; --toh:#1fb3c8; --tierra:#7a4a2a; --tinta:#1d2b1f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Figtree',sans-serif;background:var(--crema);color:var(--tinta);overflow-x:hidden;line-height:1.6}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1;letter-spacing:-.025em}
+  .cont{width:min(1180px,90vw);margin:0 auto}
+  .mano{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--papaya);line-height:1}
+  .titulo{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:800;color:var(--selva);margin:.4rem 0 1.1rem}
+  .titulo .sub{color:var(--hoja);position:relative;white-space:nowrap}
+  .titulo .sub svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.35em;overflow:visible}
+  .titulo .sub path{stroke:var(--sol);stroke-width:8;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s .4s ease}
+  .js .titulo .sub path{stroke-dashoffset:400}
+  .visto .titulo .sub path,.titulo.visto .sub path{stroke-dashoffset:0}
+  .intro{max-width:580px;font-size:1.1rem;color:#4a5a4c}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.6rem;border-radius:14px;font-weight:700;font-size:1rem;border:0;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s}
+  .btn-papaya{background:var(--papaya);color:#fff;box-shadow:0 5px 0 #c9541f}
+  .btn-papaya:hover{transform:translateY(-3px);box-shadow:0 8px 0 #c9541f}
+  .btn-papaya:active{transform:translateY(3px);box-shadow:0 2px 0 #c9541f}
+  .btn-blanco{background:#fff;color:var(--selva);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+  .btn-blanco:hover{transform:translateY(-3px)}
+
+  /* ===== Barra de progreso con pajarito ===== */
+  .liana{position:fixed;top:0;left:0;right:0;height:9px;z-index:70;background:rgba(22,61,36,.18);box-shadow:0 2px 8px rgba(22,61,36,.15)}
+  .liana i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hoja),var(--lima),#ffc93c);border-radius:0 6px 6px 0}
+  .liana .toh{position:absolute;top:-2px;left:0;width:64px;height:44px;transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(22,61,36,.35));transition:left .12s linear}
+  .liana .toh svg{width:100%;height:100%;overflow:visible;animation:tohVuela .9s ease-in-out infinite}
+  .liana .toh .ala{transform-origin:30px 20px;animation:tohAla .28s ease-in-out infinite alternate}
+  .liana .toh .cola{transform-origin:12px 22px;animation:tohCola 1.2s ease-in-out infinite}
+  .liana .toh.quieto .ala{animation-duration:1.2s}
+  @keyframes tohVuela{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @keyframes tohAla{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
+  @keyframes tohCola{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+  .liana .toh b{position:absolute;top:44px;left:50%;translate:-50% 0;white-space:nowrap;background:#163d24;color:#ffc93c;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;opacity:0;transition:opacity .3s}
+  .liana .toh.habla b{opacity:1}
+  @media (max-width:700px){.liana .toh{width:50px;height:34px}.liana .toh b{top:34px}}
+
+
+  /* ===== MENÚ ===== */
+  .carta{padding:7rem 0;background:var(--crema);position:relative}
+  .menu-cab{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+  .especial{background:var(--toh);color:#fff;border-radius:999px;padding:.8rem 1.3rem;font-weight:800;display:flex;align-items:center;gap:.6rem;transform:rotate(-2deg);box-shadow:0 6px 0 #158a9a}
+  .especial span{font-family:'Caveat',cursive;font-size:1.5rem;font-weight:700}
+  .menu-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin:2.4rem 0 2rem}
+  .menu-tabs button{font:inherit;font-weight:800;font-size:.95rem;padding:.7rem 1.2rem;border-radius:999px 999px 999px 6px;border:2px solid var(--selva);background:transparent;color:var(--selva);cursor:pointer;transition:all .25s}
+  .menu-tabs button:hover{background:rgba(47,125,58,.1)}
+  .menu-tabs button.on{background:var(--selva);color:var(--sol)}
+  .menu-hoja{background:var(--papel);border-radius:28px;padding:2.2rem 2.4rem;box-shadow:0 2px 0 rgba(22,61,36,.08),0 30px 50px -30px rgba(22,61,36,.4);position:relative}
+  .menu-hoja h3{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--hoja);margin-bottom:.2rem}
+  .menu-hoja .menu-nota{color:#6b7a6c;font-size:.92rem;margin-bottom:1.2rem}
+  .platillos{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
+  .platillos li{display:flex;align-items:baseline;gap:.5rem;padding:.65rem 0;border-bottom:1px dashed rgba(22,61,36,.15);animation:entraPlato .45s backwards}
+  .platillos li b{font-weight:700;color:var(--tinta)}
+  .platillos li small{display:block;color:var(--papaya);font-weight:700;font-size:.78rem}
+  .platillos li .punt{flex:1;border-bottom:2px dotted rgba(22,61,36,.25);transform:translateY(-4px);min-width:20px}
+  .platillos li .precio{font-weight:800;color:var(--selva);white-space:nowrap}
+  @keyframes entraPlato{from{opacity:0;transform:translateY(10px)}}
+  .menu-pie{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+  .menu-pie p{color:#6b7a6c;font-size:.9rem}
+  .menu-hoja .pajarito{position:absolute;top:-26px;right:30px;font-size:2.4rem}
+  @media(max-width:760px){.platillos{grid-template-columns:1fr}.menu-hoja{padding:1.6rem 1.3rem}}
+
+  /* ===== NAV ===== */
+  nav{position:fixed;top:9px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;transition:all .35s}
+  nav.solida{background:rgba(251,243,226,.92);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(22,61,36,.08);padding:.6rem 5vw}
+  .logo{display:flex;align-items:center;gap:.6rem;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.25rem;color:#fff;transition:color .35s}
+  nav.solida .logo{color:var(--selva)}
+  .logo small{display:block;font-family:'Figtree';font-weight:600;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+  .logo svg{width:42px;height:42px;flex:none}
+  .menu{display:flex;gap:1.8rem;font-weight:600;font-size:.95rem;color:#fff}
+  nav.solida .menu{color:var(--selva)}
+  .menu a{position:relative}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:0;background:var(--sol);border-radius:3px;transition:width .3s}
+  .menu a:hover::after{width:100%}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:center;background:var(--selva)}
+  .hero-foto{position:absolute;inset:0;background:url(img/alberca-selva.jpg) center/cover;transform:scale(1.08)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,40,22,.82) 0%,rgba(14,40,22,.45) 50%,rgba(14,40,22,.1) 100%)}
+  .hojas{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .hoja{position:absolute;transform-origin:var(--o,0 0);animation:mece var(--d,6s) ease-in-out infinite alternate}
+  .hoja svg{display:block;width:100%;height:auto}
+  @keyframes mece{from{rotate:calc(var(--r,0deg) - 4deg)}to{rotate:calc(var(--r,0deg) + 4deg)}}
+  .hero-txt{position:relative;z-index:4;padding:0 5vw;max-width:760px;color:#fff}
+  .sello{display:inline-flex;align-items:center;gap:.6rem;background:var(--sol);color:var(--selva);font-weight:700;font-size:.85rem;padding:.45rem 1rem;border-radius:99px;transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(2.9rem,6.6vw,6rem);font-weight:800;margin:1.2rem 0;color:#fff}
+  .hero h1 .pal{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:brota .9s cubic-bezier(.3,1.5,.5,1) forwards}
+  .hero h1 em{font-style:normal;color:var(--lima)}
+  @keyframes brota{to{opacity:1;transform:none}}
+  .hero p{font-size:1.2rem;max-width:520px;color:#e6f2e3}
+  .hero-btns{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+
+  /* Pájaro Toh */
+  .toh{position:absolute;z-index:5;right:9vw;top:20vh;width:200px;cursor:pointer;transition:transform .4s}
+  .toh:hover{transform:scale(1.06)}
+  .toh .cola{transform-origin:62px 70px;animation:pendulo 1.6s ease-in-out infinite}
+  @keyframes pendulo{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+  .toh .ojo{animation:parpadea 4s infinite}
+  @keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  .globo{position:absolute;right:120px;top:-18px;background:#fff;color:var(--selva);font-family:'Caveat';font-size:1.5rem;padding:.3rem .9rem;border-radius:16px 16px 4px 16px;white-space:nowrap;opacity:0;transform:scale(.6) translateY(10px);transition:all .35s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .toh.canta .globo{opacity:1;transform:none}
+  .rama{position:absolute;z-index:4;right:0;top:calc(20vh + 118px);width:44vw;height:24px}
+
+  /* ===== Cinta ===== */
+  .cinta{background:var(--sol);color:var(--selva);overflow:hidden;padding:1rem 0;transform:rotate(-1.2deg) translateY(-18px);position:relative;z-index:6;margin:0 -2vw;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .cinta div{display:flex;gap:2.4rem;width:max-content;animation:corre 30s linear infinite;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.35rem}
+  .cinta span::after{content:"✿";margin-left:2.4rem;color:var(--papaya)}
+  @keyframes corre{to{transform:translateX(-50%)}}
+
+  /* ===== QUÉ HAY ===== */
+  .que{padding:7rem 0 6rem}
+  .que-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:3rem}
+  .cosa{background:var(--papel);border-radius:26px;padding:.8rem .8rem 1.5rem;box-shadow:0 2px 0 rgba(22,61,36,.08),0 20px 40px -24px rgba(22,61,36,.35);transition:transform .35s,rotate .35s}
+  .cosa:nth-child(odd){rotate:-1.2deg}.cosa:nth-child(even){rotate:1.2deg}
+  .cosa:hover{transform:translateY(-8px);rotate:0deg}
+  .cosa .foto{border-radius:20px;overflow:hidden;aspect-ratio:1/1.05;margin-bottom:1.1rem;position:relative}
+  .cosa .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .cosa:hover .foto img{transform:scale(1.08)}
+  .cosa .num{position:absolute;top:.7rem;left:.7rem;background:var(--sol);color:var(--selva);font-weight:800;font-family:'Bricolage Grotesque';width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+  .cosa h3{font-size:1.4rem;color:var(--selva);padding:0 .6rem}
+  .cosa p{font-size:.95rem;color:#56665a;padding:.35rem .6rem 0}
+
+  /* ===== RECORRIDO ===== */
+  .recorrido{padding:7rem 0;background:var(--selva);color:#fff;position:relative;overflow:hidden}
+  .recorrido .titulo{color:#fff}.recorrido .titulo .sub{color:var(--lima)}
+  .recorrido .intro{color:#bcd6bd}
+  .mapa-ruta{position:relative;margin-top:3rem;height:760px}
+  .mapa-ruta svg.camino{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .camino .fondo{stroke:rgba(166,211,107,.18);stroke-width:14;fill:none;stroke-linecap:round}
+  .camino .trazo{stroke:var(--sol);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:10 14}
+  .parada{position:absolute;width:300px;transform:translate(-50%,-50%);transition:all .7s cubic-bezier(.3,1.5,.5,1)}
+  .js .parada{transform:translate(-50%,-50%) scale(.6);opacity:0}
+  .js .parada.ver{transform:translate(-50%,-50%) scale(1);opacity:1}
+  .parada .fotito{border-radius:22px;overflow:hidden;border:6px solid #fff;aspect-ratio:4/3;box-shadow:0 20px 40px rgba(0,0,0,.35);rotate:var(--g,-2deg)}
+  .parada .fotito img{width:100%;height:100%;object-fit:cover}
+  .parada .pin{position:absolute;top:-16px;left:50%;translate:-50%;width:34px;height:34px;border-radius:50%;background:var(--papaya);border:4px solid #fff;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.9rem;z-index:2}
+  .parada h3{margin-top:.9rem;font-size:1.35rem}
+  .parada p{font-size:.92rem;color:#bcd6bd}
+  .huella{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);z-index:3}
+
+  /* ===== PLAN ===== */
+  .plan{padding:7rem 0}
+  .plan-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;margin-top:2.5rem;align-items:start}
+  .opciones{display:grid;gap:1.1rem}
+  .opcion{display:flex;gap:1.2rem;align-items:center;background:var(--papel);border:3px solid transparent;border-radius:24px;padding:1rem;cursor:pointer;transition:all .3s;box-shadow:0 14px 30px -20px rgba(22,61,36,.4)}
+  .opcion img{width:120px;height:120px;border-radius:18px;object-fit:cover;flex:none}
+  .opcion h3{font-size:1.35rem;color:var(--selva)}
+  .opcion p{font-size:.92rem;color:#56665a}
+  .opcion .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+  .opcion .tags span{font-size:.75rem;font-weight:700;background:#e9f3dc;color:var(--hoja);padding:.2rem .6rem;border-radius:99px}
+  .opcion .precio-op{display:inline-flex;align-items:baseline;gap:.3rem;margin-top:.45rem;font-weight:800;color:var(--papaya);font-size:1.5rem;line-height:1}
+  .opcion .precio-op small{font-size:.78rem;color:#56665a;font-weight:700}
+  .aviso-ninos{display:inline-block;margin:-.4rem 0 1.4rem;padding:.6rem 1rem;border-radius:14px;background:#fff3c4;color:var(--selva);font-size:.98rem;border:2px dashed var(--papaya)}
+  .opcion.gratis .precio-op{color:var(--hoja)}
+  .amenidades{margin-top:1.2rem;background:#e9f3dc;border-radius:20px;padding:1rem 1.2rem;color:var(--selva);font-size:.92rem}
+  .amenidades b{display:block;margin-bottom:.4rem}
+  .amenidades ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+  .amenidades li{background:#fff;border-radius:99px;padding:.25rem .7rem;font-weight:700;font-size:.82rem}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:.8rem;font-weight:800;color:var(--selva)}
+  .total strong{font-size:2rem;color:var(--papaya)}
+  .cont-op{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:.3rem;flex:none}
+  .cont-op button{width:42px;height:42px;border-radius:12px;border:0;background:#e9f3dc;color:var(--hoja);font-size:1.3rem;font-weight:800;cursor:pointer;transition:transform .15s,background .2s}
+  .cont-op button:hover{background:var(--lima)}
+  .cont-op button:active{transform:scale(.9)}
+  .cont-op output{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem;color:var(--selva);min-width:2ch;text-align:center}
+  .opcion{cursor:default}
+  .desglose{list-style:none;margin:.6rem 0 .2rem}
+  .desglose li{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+  .opcion .radio{margin-left:auto;width:28px;height:28px;border-radius:50%;border:3px solid #c8d6c4;flex:none;display:grid;place-items:center;transition:all .3s}
+  .opcion.on{border-color:var(--hoja);transform:translateX(8px)}
+  .opcion.on .radio{border-color:var(--hoja);background:var(--hoja)}
+  .opcion.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+  .ticket{background:var(--papel);border-radius:26px;position:relative;box-shadow:0 30px 60px -30px rgba(22,61,36,.5);overflow:hidden}
+  .ticket-cab{background:var(--hoja);color:#fff;padding:1.6rem 1.8rem;position:relative}
+  .ticket-cab h3{font-size:1.6rem}
+  .ticket-cab p{color:#d9edd3;font-size:.92rem}
+  .ticket-cab::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:20px;background:radial-gradient(circle at 10px 0,transparent 9px,var(--papel) 10px) repeat-x;background-size:20px 20px}
+  .ticket-cuerpo{padding:2rem 1.8rem 1.8rem}
+  .campo{margin-bottom:1.2rem}
+  .campo label{display:block;font-weight:700;font-size:.85rem;color:var(--selva);margin-bottom:.45rem}
+  .pasos{display:flex;align-items:center;gap:.8rem}
+  .pasos button{width:44px;height:44px;border-radius:12px;border:0;background:#e9f3dc;color:var(--hoja);font-size:1.3rem;font-weight:800;cursor:pointer}
+  .pasos output{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;min-width:2ch;text-align:center}
+  .personitas{display:flex;flex-wrap:wrap;gap:2px;margin-left:.4rem;max-width:180px}
+  .personitas i{font-style:normal;font-size:1.1rem;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{from{transform:scale(0)}}
+  .campo input,.campo select{width:100%;padding:.8rem 1rem;border-radius:12px;border:2px solid #dfe8d9;background:#fff;font-family:inherit;font-size:1rem;color:var(--tinta)}
+  .resumen{border-top:2px dashed #dfe8d9;margin-top:1.4rem;padding-top:1.2rem;font-size:.95rem;color:#56665a}
+  .resumen b{color:var(--selva)}
+  .ticket .btn{width:100%;justify-content:center;margin-top:1.2rem}
+
+  /* ===== RESTAURANTE ===== */
+  .resta{padding:7rem 0;background:var(--papaya);color:#fff;position:relative;overflow:hidden}
+  .resta-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .resta .titulo{color:#fff}.resta .titulo .sub{color:var(--selva)}
+  .resta .mano{color:var(--sol)}
+  .resta .intro{color:#fff3ea}
+  .platos{list-style:none;margin-top:2rem;display:grid;gap:.9rem}
+  .platos li{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.14);padding:1rem 1.2rem;border-radius:18px;font-weight:600;font-size:1.05rem;transition:background .3s,transform .3s}
+  .platos li:hover{background:rgba(255,255,255,.24);transform:translateX(6px)}
+  .platos .ico{font-size:1.7rem}
+  .platos small{display:block;font-weight:400;opacity:.85;font-size:.85rem}
+  .resta-fotos{position:relative;height:520px}
+  .resta-fotos figure{position:absolute;border-radius:24px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 50px -20px rgba(0,0,0,.4)}
+  .resta-fotos figure img{width:100%;height:100%;object-fit:cover}
+  .resta-fotos .f1{width:72%;height:68%;top:0;right:0;rotate:3deg}
+  .resta-fotos .f2{width:58%;height:52%;bottom:0;left:0;rotate:-4deg}
+  .sticker{position:absolute;z-index:3;left:44%;top:46%;width:130px;height:130px;border-radius:50%;background:var(--sol);color:var(--selva);display:grid;place-items:center;text-align:center;font-family:'Bricolage Grotesque';font-weight:800;line-height:1.05;font-size:1.05rem;animation:gira 14s linear infinite;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .sticker b{font-size:1.9rem;display:block}
+  @keyframes gira{to{rotate:360deg}}
+
+  /* ===== GALERÍA (carrusel arrastrable) ===== */
+  .galeria{padding:7rem 0 5rem;overflow:hidden}
+  .gal-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+  .flechas{display:flex;gap:.6rem}
+  .flechas button{width:54px;height:54px;border-radius:50%;border:3px solid var(--selva);background:transparent;font-size:1.3rem;font-weight:800;color:var(--selva);cursor:pointer;transition:all .25s}
+  .flechas button:hover{background:var(--selva);color:#fff}
+  .pista{display:flex;gap:1.3rem;margin-top:2.5rem;padding:0 5vw 1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+  .pista::-webkit-scrollbar{display:none}
+  .pista.arrastra{cursor:grabbing;scroll-snap-type:none}
+  .pista figure{flex:none;width:340px;height:440px;border-radius:26px;overflow:hidden;scroll-snap-align:center;position:relative}
+  .pista figure:nth-child(3n+2){height:380px;margin-top:30px}
+  .pista img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .6s}
+  .pista figure:hover img{transform:scale(1.05)}
+  .pista figcaption{position:absolute;left:1rem;bottom:1rem;background:#fff;color:var(--selva);font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:99px}
+
+  /* ===== RESEÑAS (notitas) ===== */
+  .resenas{padding:6rem 0 7rem;background:var(--lima)}
+  .resenas .titulo .sub{color:#fff}
+  .notas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3rem}
+  .nota{background:#fffdf5;padding:2rem 1.6rem 1.6rem;border-radius:6px;position:relative;box-shadow:0 18px 30px -18px rgba(22,61,36,.5);transition:rotate .3s,transform .3s}
+  .nota:nth-child(1){rotate:-2.5deg}.nota:nth-child(2){rotate:1.5deg;margin-top:1.5rem}.nota:nth-child(3){rotate:-1deg}
+  .nota:hover{rotate:0deg;transform:scale(1.03)}
+  .nota::before{content:"";position:absolute;top:-14px;left:50%;translate:-50%;width:90px;height:28px;background:rgba(255,201,60,.75);rotate:-3deg}
+  .nota .est{color:var(--papaya);letter-spacing:.15em}
+  .nota p{font-size:1.02rem;margin:.6rem 0 1rem}
+  .nota cite{font-style:normal;font-weight:700;color:var(--hoja);font-size:.9rem}
+  .calif{display:flex;align-items:center;gap:1rem;margin-top:.6rem;font-weight:700;color:var(--selva)}
+  .calif b{font-family:'Bricolage Grotesque';font-size:3rem}
+
+  /* ===== VISÍTANOS ===== */
+  .visita{padding:7rem 0;background:var(--crema)}
+  .visita-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;margin-top:2.5rem}
+  .datos-v{display:grid;gap:1rem}
+  .dv{display:flex;gap:1rem;align-items:flex-start;background:var(--papel);padding:1.2rem 1.3rem;border-radius:20px}
+  .dv .ico{width:48px;height:48px;border-radius:14px;background:#e9f3dc;display:grid;place-items:center;font-size:1.4rem;flex:none}
+  .dv b{display:block;color:var(--selva);font-size:1.05rem}
+  .dv span{color:#56665a;font-size:.95rem}
+  .mapa{border-radius:28px;overflow:hidden;min-height:420px;background:url(img/sendero-selva.jpg) center/cover;border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(22,61,36,.5);position:relative}
+  .mapa iframe{width:100%;height:100%;min-height:420px;border:0}
+  .mapa .btn{position:absolute;left:1rem;bottom:1rem}
+
+  footer{background:var(--selva);color:#bcd6bd;padding:3.5rem 0 2.5rem;font-size:.92rem}
+  footer .cont{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+  footer b{color:#fff;font-family:'Bricolage Grotesque';font-size:1.2rem}
+  .wa{position:fixed;right:1.3rem;bottom:1.3rem;z-index:65;display:flex;align-items:center;gap:.6rem;background:#25d366;color:#fff;font-weight:700;padding:.8rem 1.2rem .8rem .9rem;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .wa svg{width:28px;height:28px;fill:#fff}
+
+  /* Hojas que caen */
+  .cae{position:fixed;top:-40px;z-index:55;pointer-events:none;width:22px;animation:cae linear forwards}
+  @keyframes cae{to{transform:translate(var(--x),110vh) rotate(var(--g))}}
+
+  .js .ap{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .js .ap.visto{opacity:1;transform:none}
+
+  /* ===== CELULAR ===== */
+  @media (max-width:860px){
+    .menu{display:none}
+    .hero{align-items:flex-end;padding-bottom:12vh}
+    .hero::before{background:linear-gradient(180deg,rgba(14,40,22,.15) 0%,rgba(14,40,22,.55) 45%,rgba(14,40,22,.9) 100%)}
+    .hero h1{font-size:2.7rem}
+    .hero p{font-size:1.05rem}
+    .toh{width:110px;right:5vw;top:14vh}
+    .rama{top:calc(14vh + 60px);width:60vw}
+    .globo{right:80px;font-size:1.2rem}
+    .que-grid{grid-template-columns:1fr 1fr;gap:.9rem}
+    .cosa{padding:.6rem .6rem 1.1rem;border-radius:20px}
+    .cosa h3{font-size:1.1rem;padding:0 .3rem}
+    .cosa p{font-size:.82rem;padding:.3rem .3rem 0}
+    .mapa-ruta{height:auto;display:grid;gap:3rem;padding-left:2.4rem}
+    .mapa-ruta svg.camino,.huella{display:none}
+    .mapa-ruta::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(var(--sol) 0 10px,transparent 10px 20px)}
+    .parada{position:relative;left:auto!important;top:auto!important;width:auto;transform:none}
+    .js .parada{transform:scale(.8)}
+    .js .parada.ver{transform:none}
+    .parada .pin{left:-2.4rem;top:1rem;translate:-30% 0}
+    .plan-grid,.resta-grid,.visita-grid{grid-template-columns:1fr;gap:2.4rem}
+    .opcion img{width:84px;height:84px}
+    .opcion h3{font-size:1.15rem}
+    .opcion.on{transform:none}
+    .resta-fotos{height:380px}
+    .sticker{width:104px;height:104px;font-size:.85rem}
+    .sticker b{font-size:1.5rem}
+    .pista figure{width:260px;height:340px}
+    .pista figure:nth-child(3n+2){height:300px}
+    .notas{grid-template-columns:1fr;gap:2rem}
+    .nota:nth-child(2){margin-top:0}
+    .que,.recorrido,.plan,.resta,.galeria,.visita{padding:5rem 0}
+    .wa span{display:none}
+    .wa{padding:.9rem}
+  }
+
+  /* ===== MODO BOCETO ===== */
+  .boceto *{transition:none!important;animation-play-state:paused!important}
+  .boceto .ap{opacity:1;transform:none}
+  .boceto .hero{height:860px;min-height:0}
+  .boceto .hero h1 .pal{animation:none;opacity:1;transform:none}
+  .boceto .titulo .sub path{stroke-dashoffset:0}
+  .boceto .parada{opacity:1;transform:translate(-50%,-50%)}
+  .boceto .toh{top:170px}.boceto .rama{top:288px}
+  .boceto .toh .globo{opacity:1;transform:none}
+  .boceto .mapa iframe{visibility:hidden}
+  .boceto .wa,.boceto .liana,.boceto .cae{display:none}
+  .boceto nav{top:0}
+  @media (max-width:860px){
+    .boceto .hero{height:800px;padding-bottom:90px}
+    .boceto .parada{transform:none}
+    .boceto .toh{top:110px}.boceto .rama{top:170px}
+  }
+</style>
+</head>
+<body>
+
+<div class="liana" id="liana"><i id="lianaBarra"></i>
+  <div class="toh" id="lianaPajaro"><svg viewBox="0 0 64 44" aria-hidden="true">
+    <g class="cola"><path d="M14 22 C 8 26, 4 30, 2 36" stroke="#1d6f8a" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="2.5" cy="37.5" rx="3.2" ry="4.6" fill="#1fb3c8" stroke="#163d24" stroke-width="1"/></g>
+    <ellipse cx="30" cy="24" rx="15" ry="10" fill="#2f9e6b"/>
+    <ellipse cx="33" cy="28" rx="10" ry="6" fill="#e9a23b"/>
+    <g class="ala"><path d="M24 19 C 30 6, 40 6, 42 14 C 36 16, 30 19, 24 22 Z" fill="#1fb3c8" stroke="#163d24" stroke-width="1"/></g>
+    <circle cx="45" cy="17" r="8" fill="#2f7d3a"/>
+    <path d="M40 15 L52 15 L50 19 L41 19 Z" fill="#1d2b1f"/>
+    <circle cx="47" cy="16" r="1.8" fill="#fff"/><circle cx="47.4" cy="16" r=".9" fill="#1d2b1f"/>
+    <path d="M52 17 L63 19 L52 21 Z" fill="#1d2b1f"/>
+  </svg><b>¡Tooh!</b></div>
+</div>
+
+<nav id="nav">
+  <a href="#" class="logo">
+    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#ffc93c"/><path d="M10 33c5-9 16-12 28-9-4 7-12 12-21 12-3 0-5-1-7-3z" fill="#2f7d3a"/><ellipse cx="27" cy="22" rx="8" ry="6" fill="#1fb3c8"/><circle cx="33" cy="17" r="4.5" fill="#2f7d3a"/><path d="M37 17l5 1.5-5 1z" fill="#163d24"/><circle cx="34" cy="16" r="1.2" fill="#fff"/><path d="M20 24l-7 10" stroke="#1fb3c8" stroke-width="2"/><circle cx="12" cy="36" r="2.6" fill="#1fb3c8"/></svg>
+    <span>Pájaro Toh<small>Parque ecoturístico</small></span>
+  </a>
+  <div class="menu">
+    <a href="#que">El parque</a><a href="#recorrido">Recorrido</a><a href="#restaurante">Restaurante</a><a href="#menu">Menú</a><a href="#galeria">Fotos</a><a href="#visita">Cómo llegar</a>
+  </div>
+  <a class="btn btn-papaya" href="#plan" style="padding:.7rem 1.2rem;font-size:.92rem">Planea tu día</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-foto" id="heroFoto"></div>
+  <div class="hojas" id="hojas"></div>
+  <div class="hero-txt">
+    <span class="sello">🌴 Tecoh, Yucatán · a 50 min de Mérida</span>
+    <h1 id="titulo">Un día entero en plena <em>selva</em></h1>
+    <p>Tres albercas rodeadas de palmeras, un cenote escondido bajo la tierra, hamacas a la sombra y comida rica. Ven con toda la familia.</p>
+    <div class="hero-btns">
+      <a class="btn btn-papaya" href="#plan">Arma tu visita →</a>
+      <a class="btn btn-blanco" href="#recorrido">Ver el recorrido</a>
+    </div>
+  </div>
+  <svg class="rama" viewBox="0 0 600 24" preserveAspectRatio="none"><path d="M0 14 C150 4 300 22 600 8" stroke="#5a3a22" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M380 12 q20 -22 46 -18 q-16 18 -46 18z" fill="#2f7d3a"/><path d="M180 12 q16 20 42 18 q-14 -16 -42 -18z" fill="#3f9a45"/></svg>
+  <div class="toh" id="toh" title="¡Hola! Soy el pájaro Toh">
+    <div class="globo">¡Toh, toh! Ven a nadar 💦</div>
+    <svg viewBox="0 0 170 190">
+      <g class="cola"><path d="M62 70 L58 150" stroke="#1fb3c8" stroke-width="4"/><path d="M58 150 L50 152 L52 176 L64 178 L66 154 Z" fill="#1fb3c8"/><path d="M52 168 L65 170" stroke="#163d24" stroke-width="5"/></g>
+      <ellipse cx="86" cy="70" rx="38" ry="30" fill="#2f7d3a" transform="rotate(-18 86 70)"/>
+      <path d="M60 78 q26 18 54 -6 q-6 26 -30 28 q-18 0 -24 -22z" fill="#c98a3d"/>
+      <path d="M70 60 q20 -14 40 4 q-12 16 -40 -4z" fill="#3fae8c"/>
+      <circle cx="118" cy="42" r="22" fill="#2f7d3a"/>
+      <path d="M100 30 q18 -12 34 0" stroke="#1fb3c8" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M104 46 q12 8 26 -2" stroke="#163d24" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g class="ojo" style="transform-origin:122px 41px"><circle cx="122" cy="41" r="5.5" fill="#fff"/><circle cx="123.5" cy="41" r="3" fill="#1d2b1f"/></g>
+      <path d="M138 44 L168 50 L138 52 Z" fill="#1d2b1f"/>
+      <path d="M78 98 l-4 14 M92 98 l2 14" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<div class="cinta"><div id="cinta"></div></div>
+
+<!-- QUÉ HAY -->
+<section class="que" id="que">
+  <div class="cont">
+    <span class="mano ap">todo en un solo lugar</span>
+    <h2 class="titulo ap">Qué vas a <span class="sub">encontrar<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2>
+    <p class="intro ap">Un parque amplio y tranquilo, rodeado de naturaleza, pensado para relajarse y pasar el día completo.</p>
+    <div class="que-grid">
+      <div class="cosa ap"><div class="foto"><img src="img/alberca-palapa.jpg" alt="Alberca rodeada de palmeras" loading="lazy"><span class="num">3</span></div><h3>Albercas</h3><p>Tres albercas con mesas, sillas y hamacas cerca.</p></div>
+      <div class="cosa ap"><div class="foto"><img src="img/cenote-ojo.jpg" alt="Cenote Pájaro Toh" loading="lazy"><span class="num">1</span></div><h3>Cenote</h3><p>Agua cristalina, raíces y luz que entra por la bóveda.</p></div>
+      <div class="cosa ap"><div class="foto"><img src="img/restaurante.jpg" alt="Restaurante del parque" loading="lazy"><span class="num">🍔</span></div><h3>Restaurante</h3><p>Menú variado, cervezas frías y meseros muy amables.</p></div>
+      <div class="cosa ap"><div class="foto"><img src="img/palapa-comedor.jpg" alt="Palapa con mesas de madera" loading="lazy"><span class="num">☀</span></div><h3>Palapas y hamacas</h3><p>Sombra y mesas de madera para descansar entre chapuzón y chapuzón.</p></div>
+      <div class="cosa ap"><div class="foto"><img src="img/cancha.jpg" alt="Cancha de fútbol" loading="lazy"><span class="num">⚽</span></div><h3>Cancha de fútbol</h3><p>Pasto amplio con porterías para la reta en familia o con los amigos.</p></div>
+      <div class="cosa ap"><div class="foto"><img src="img/george-selva.jpg" alt="Entrada a George de la Selva" loading="lazy"><span class="num">🌿</span></div><h3>George de la Selva</h3><p>Un rincón lleno de plantas, senderos y sombra para explorar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORRIDO -->
+<section class="recorrido" id="recorrido">
+  <div class="cont">
+    <span class="mano ap">sigue las huellas</span>
+    <h2 class="titulo ap">Tu <span class="sub">recorrido<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span> por el parque</h2>
+    <p class="intro ap">Así se vive un día en Pájaro Toh, de la entrada hasta el fondo del cenote.</p>
+    <div class="mapa-ruta" id="ruta">
+      <svg class="camino" viewBox="0 0 1180 760" preserveAspectRatio="none">
+        <path class="fondo" d="M170 120 C 420 60, 560 160, 700 200 S 1080 260, 1000 400 S 520 470, 380 560 S 520 720, 900 650"/>
+        <path class="trazo" id="trazo" d="M170 120 C 420 60, 560 160, 700 200 S 1080 260, 1000 400 S 520 470, 380 560 S 520 720, 900 650"/>
+      </svg>
+      <svg class="huella" id="huella" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#ffc93c"/><circle cx="13" cy="13" r="5" fill="#163d24"/></svg>
+      <div class="parada" data-p=".04" style="left:17%;top:19%;--g:-3deg"><span class="pin">1</span><div class="fotito"><img src="img/camino-entrada.jpg" alt="Camino de entrada entre palmeras" loading="lazy"></div><h3>Entrada por la selva</h3><p>Un camino entre palmeras te da la bienvenida.</p></div>
+      <div class="parada" data-p=".3" style="left:66%;top:22%;--g:2deg"><span class="pin">2</span><div class="fotito"><img src="img/alberca-palapa.jpg" alt="Albercas" loading="lazy"></div><h3>Las albercas</h3><p>Escoge tu mesa y tu hamaca, y al agua.</p></div>
+      <div class="parada" data-p=".58" style="left:30%;top:60%;--g:-2deg"><span class="pin">3</span><div class="fotito"><img src="img/palapa-comedor.jpg" alt="Palapa comedor" loading="lazy"></div><h3>Hora de comer</h3><p>Hamburguesas, botanas y algo bien frío.</p></div>
+      <div class="parada" data-p=".92" style="left:78%;top:78%;--g:3deg"><span class="pin">4</span><div class="fotito"><img src="img/bajada-cenote.jpg" alt="Escalera de piedra hacia el cenote" loading="lazy"></div><h3>Baja al cenote</h3><p>La escalera de piedra te lleva al agua turquesa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="plan" id="plan">
+  <div class="cont">
+    <span class="mano ap">en un minuto</span>
+    <h2 class="titulo ap">Arma tu <span class="sub">visita<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2>
+    <p class="intro ap">Puedes combinar: por ejemplo, unos solo albercas y otros con cenote. Elige cuántos van en cada plan y te calculamos el total.</p>
+    <p class="aviso-ninos ap">👶 <b>Niños de 5 años o menos no pagan.</b> Se cobra a partir de los 6 años.</p>
+    <div class="plan-grid">
+      <div class="opciones" id="opciones">
+        <div class="opcion on ap" data-plan="Día de albercas" data-precio="80" data-n="2"><img src="img/alberca-piedra.jpg" alt="" loading="lazy"><div><h3>Día de albercas</h3><p>Pasadía con acceso a las albercas y a todas las amenidades.</p><div class="precio-op">$80 <small>por persona · desde 6 años</small></div><div class="tags"><span>Familias</span><span>Niños</span></div></div><div class="cont-op" aria-label="Personas en este plan"><button type="button" class="menos-op" aria-label="Quitar una persona">−</button><output>0</output><button type="button" class="mas-op" aria-label="Agregar una persona">+</button></div></div>
+        <div class="opcion on ap" data-plan="Albercas + cenote" data-precio="120" data-n="1"><img src="img/cenote-estalactitas.jpg" alt="" loading="lazy"><div><h3>Albercas + cenote</h3><p>Pasadía con albercas, amenidades y además bajar a nadar al cenote.</p><div class="precio-op">$120 <small>por persona · desde 6 años</small></div><div class="tags"><span>El más pedido</span><span>Aventura</span></div></div><div class="cont-op" aria-label="Personas en este plan"><button type="button" class="menos-op" aria-label="Quitar una persona">−</button><output>0</output><button type="button" class="mas-op" aria-label="Agregar una persona">+</button></div></div>
+        <div class="opcion on ap gratis" data-plan="Niños de 5 años o menos" data-precio="0" data-n="0"><img src="img/alberca-palapa.jpg" alt="" loading="lazy"><div><h3>Niños de 5 años o menos</h3><p>Los peques de 5 años para abajo entran sin costo. Agrégalos para que sepamos cuántos van.</p><div class="precio-op">Gratis <small>no pagan entrada</small></div><div class="tags"><span>0 a 5 años</span></div></div><div class="cont-op" aria-label="Niños de 5 años o menos"><button type="button" class="menos-op" aria-label="Quitar un niño">−</button><output>0</output><button type="button" class="mas-op" aria-label="Agregar un niño">+</button></div></div>
+        <div class="amenidades ap"><b>✅ Ambos pasadías incluyen acceso a las amenidades:</b><ul><li>🛖 Palapas</li><li>🌴 Hamacas</li><li>🪑 Mesas y sillas</li><li>⚽ Cancha de fútbol</li><li>🌿 Senderos y George de la Selva</li></ul></div>
+      </div>
+      <div class="ticket ap">
+        <div class="ticket-cab"><h3>🎟️ Tu visita</h3><p id="planNombre">3 personas</p></div>
+        <div class="ticket-cuerpo">
+          <div class="campo"><label>¿Quiénes vienen?</label>
+            <div class="pasos"><output id="cuantos">3</output><div class="personitas" id="personitas"></div></div></div>
+          <div class="campo"><label for="dia">¿Qué día?</label><input type="date" id="dia"></div>
+          <div class="campo"><label for="comida">¿Van a comer en el restaurante?</label>
+            <select id="comida"><option>Sí, queremos comer ahí</option><option>Tal vez</option><option>No, solo venimos a nadar</option></select></div>
+          <div class="resumen" id="resumen"></div>
+          <a class="btn btn-papaya" id="enviar" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTE -->
+<section class="resta" id="restaurante">
+  <div class="cont resta-grid">
+    <div>
+      <span class="mano ap">después del chapuzón</span>
+      <h2 class="titulo ap">Comida rica, <span class="sub">bien servida<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2>
+      <p class="intro ap">Nuestros visitantes lo dicen: buena presentación, precios accesibles y una atención de primera.</p>
+      <ul class="platos">
+        <li class="ap"><span class="ico">🍔</span><div>Hamburguesas<small>Desde $90, de las favoritas de la gente</small></div></li>
+        <li class="ap"><span class="ico">🦐</span><div>Ceviches y mariscos<small>Ceviche, coctel de camarón y aguachile</small></div></li>
+        <li class="ap"><span class="ico">🍹</span><div>Cervezas, cubetazos y cócteles<small>Más de 40 cócteles, incluido el "George de la Selva"</small></div></li>
+      </ul>
+      <a class="btn btn-papaya ap" href="#menu" style="margin-top:1.4rem;background:var(--selva);box-shadow:0 5px 0 #0c2414">Ver el menú completo</a>
+    </div>
+    <div class="resta-fotos ap">
+      <figure class="f1"><img src="img/arco-pajaro-toh.jpg" alt="Entrada al restaurante Pájaro Toh" loading="lazy"></figure>
+      <figure class="f2"><img src="img/palapa-comedor.jpg" alt="Mesas de madera bajo la palapa" loading="lazy"></figure>
+      <div class="sticker"><div><b>10/10</b>la atención</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MENÚ -->
+<section class="carta" id="menu">
+  <div class="cont">
+    <div class="menu-cab">
+      <div><span class="mano ap">para chuparse los dedos</span>
+      <h2 class="titulo ap">Nuestro <span class="sub">menú<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2>
+      <p class="intro ap">Comida, cervezas bien frías y cócteles para disfrutar entre chapuzón y chapuzón.</p></div>
+      <div class="especial ap">🐦 <div>Pregunta por la<br><span>especialidad del día</span></div></div>
+    </div>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div class="menu-hoja ap"><span class="pajarito">🌿</span>
+      <h3 id="menuTit"></h3><p class="menu-nota" id="menuNota"></p>
+      <ul class="platillos" id="menuLista"></ul>
+      <div class="menu-pie"><p>Precios en pesos mexicanos.</p>
+      <a class="btn btn-papaya" id="menuWa" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+  <div class="cont gal-cab">
+    <div><span class="mano ap">arrastra para ver más</span><h2 class="titulo ap">Postales de la <span class="sub">selva<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2></div>
+    <div class="flechas"><button id="izq" aria-label="Anterior">←</button><button id="der" aria-label="Siguiente">→</button></div>
+  </div>
+  <div class="pista" id="pista">
+    <figure><img src="img/arco-pajaro-toh.jpg" alt=""><figcaption>Bienvenidos a Pájaro Toh</figcaption></figure>
+    <figure><img src="img/alberca-palapa.jpg" alt=""><figcaption>La alberca</figcaption></figure>
+    <figure><img src="img/alberca-piedra.jpg" alt=""><figcaption>Alberca de piedra</figcaption></figure>
+    <figure><img src="img/cenote-ojo.jpg" alt=""><figcaption>El ojo del cenote</figcaption></figure>
+    <figure><img src="img/bajada-cenote-2.jpg" alt=""><figcaption>La bajada al cenote</figcaption></figure>
+    <figure><img src="img/cenote-estalactitas.jpg" alt=""><figcaption>Estalactitas</figcaption></figure>
+    <figure><img src="img/george-selva.jpg" alt=""><figcaption>George de la Selva</figcaption></figure>
+    <figure><img src="img/sendero-palapas.jpg" alt=""><figcaption>Senderos</figcaption></figure>
+    <figure><img src="img/sendero-selva.jpg" alt=""><figcaption>Entre la selva</figcaption></figure>
+    <figure><img src="img/palapa-comedor.jpg" alt=""><figcaption>Palapa comedor</figcaption></figure>
+    <figure><img src="img/cancha.jpg" alt=""><figcaption>Cancha de fútbol</figcaption></figure>
+    <figure><img src="img/camino-entrada.jpg" alt=""><figcaption>El camino de entrada</figcaption></figure>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="resenas">
+  <div class="cont">
+    <span class="mano ap" style="color:var(--selva)">lo que dicen en Google</span>
+    <h2 class="titulo ap">Familias <span class="sub">felices<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2>
+    <div class="calif ap"><b>4.5</b><div>★★★★★<br><span style="font-weight:500">293 opiniones en Google</span></div></div>
+    <div class="notas">
+      <div class="nota ap"><div class="est">★★★★★</div><p>“Súper excelente lugar, tiene todo para relajarse. La atención es de primera, la comida súper rica y el cenote es hermoso.”</p><cite>— Melissa L.</cite></div>
+      <div class="nota ap"><div class="est">★★★★★</div><p>“Hermoso lugar, las piscinas y el cenote muy limpios y muy tranquilo. La atención 10 de 10 y la comida deliciosa.”</p><cite>— Rossy R.</cite></div>
+      <div class="nota ap"><div class="est">★★★★★</div><p>“El lugar es súper amplio, tiene tres albercas con mesas, sillas e incluso hamacas cerca.”</p><cite>— Andrea G., Local Guide</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section class="visita" id="visita">
+  <div class="cont">
+    <span class="mano ap">te esperamos</span>
+    <h2 class="titulo ap">Cómo <span class="sub">llegar<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q100 2 198 12"/></svg></span></h2>
+    <div class="visita-grid">
+      <div class="datos-v">
+        <div class="dv ap"><span class="ico">📍</span><div><b>Dirección</b><span>Calle 27 #150, Tecoh, Yucatán, C.P. 97820</span></div></div>
+        <div class="dv ap"><span class="ico">🕙</span><div><b>Horario</b><span>Abrimos desde las 10:00 a.m. Escríbenos para confirmar el día de tu visita.</span></div></div>
+        <div class="dv ap"><span class="ico">🚗</span><div><b>Desde Mérida</b><span>Aproximadamente 50 minutos por la carretera a Tecoh. Estacionamiento accesible.</span></div></div>
+        <div class="dv ap"><span class="ico">🎒</span><div><b>No olvides</b><span>Traje de baño, toalla, bloqueador biodegradable y muchas ganas de relajarte.</span></div></div>
+      </div>
+      <div class="mapa ap">
+        <iframe src="https://maps.google.com/maps?q=20.7449067,-89.485755&z=14&output=embed" loading="lazy" title="Mapa Pájaro Toh"></iframe>
+        <a class="btn btn-papaya" href="https://www.google.com/maps/dir/?api=1&destination=20.7449067,-89.485755" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="cont">
+    <div><b>Parque Ecoturístico Cenote Pájaro Toh</b><br>Calle 27 #150, Tecoh, Yucatán</div>
+    <div>WhatsApp: 999 996 2366</div>
+    <div>© 2026 Pájaro Toh</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/529999962366?text=Hola%2C%20quisiera%20informaci%C3%B3n%20para%20visitar%20el%20parque%20P%C3%A1jaro%20Toh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg><span>¿Dudas? Escríbenos</span></a>
+
+<script>
+(() => {
+  const boceto = location.search.includes('boceto');
+  if (boceto) document.documentElement.classList.add('boceto');
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const TEL = '529999962366';
+  const movil = matchMedia('(max-width:860px)').matches;
+
+  /* ---- Título palabra por palabra ---- */
+  const t = $('#titulo'); let k = 0;
+  [...t.childNodes].forEach(n => {
+    const envolver = (txt, em) => txt.split(/(\s+)/).map(p => /^\s+$/.test(p) || !p ? p : `<span class="pal" style="animation-delay:${.2 + k++ * .12}s">${em ? '<em>' + p + '</em>' : p}</span>`).join('');
+    const html = n.nodeType === 3 ? envolver(n.textContent) : envolver(n.textContent, true);
+    const tmp = document.createElement('span'); tmp.innerHTML = html; n.replaceWith(...tmp.childNodes);
+  });
+
+  /* ---- Hojas de la selva (SVG) ---- */
+  const hojaSVG = (c1, c2) => `<svg viewBox="0 0 120 260"><path d="M60 0 C10 60 0 150 60 260 C120 150 110 60 60 0Z" fill="${c1}"/><path d="M60 8 V250" stroke="${c2}" stroke-width="3"/>${[40,70,100,130,160,190].map(y => `<path d="M60 ${y} L${y%60?20:28} ${y-28} M60 ${y} L${y%60?100:92} ${y-28}" stroke="${c2}" stroke-width="2"/>`).join('')}</svg>`;
+  const hojas = [
+    {x:'-4%', y:'-8%', w:220, r:'-40deg', o:'50% 0', c:'#1f5a2c', d:'7s'},
+    {x:'4%', y:'-14%', w:170, r:'-10deg', o:'50% 0', c:'#2f7d3a', d:'5.5s'},
+    {x:'78%', y:'72%', w:230, r:'150deg', o:'50% 0', c:'#1f5a2c', d:'6.5s'},
+    {x:'90%', y:'58%', w:180, r:'200deg', o:'50% 0', c:'#3f9a45', d:'8s'},
+    {x:'-3%', y:'78%', w:200, r:'-140deg', o:'50% 0', c:'#2f7d3a', d:'6s'},
+    {x:'40%', y:'-16%', w:140, r:'20deg', o:'50% 0', c:'#3f9a45', d:'7.5s'},
+  ];
+  $('#hojas').innerHTML = hojas.map((h, i) => `<div class="hoja" data-i="${i}" style="left:${h.x};top:${h.y};width:${movil ? h.w*.6 : h.w}px;--r:${h.r};--o:${h.o};--d:${h.d}">${hojaSVG(h.c, 'rgba(255,255,255,.25)')}</div>`).join('');
+  const hojasEl = $$('.hoja');
+
+  /* ---- Pájaro Toh: canta al tocarlo ---- */
+  const toh = $('#toh'), frases = ['¡Toh, toh! Ven a nadar 💦', '¡El agua está riquísima!', '¿Ya conoces el cenote?', '¡Trae a toda la familia!'];
+  let f = 0;
+  toh.addEventListener('click', () => { toh.querySelector('.globo').textContent = frases[f++ % frases.length]; toh.classList.add('canta'); clearTimeout(toh._t); toh._t = setTimeout(() => toh.classList.remove('canta'), 2600); });
+  if (!boceto) setTimeout(() => toh.click(), 1800);
+
+  /* ---- Cinta ---- */
+  const frasesCinta = ['Pasadía desde $80', '3 albercas', 'Cenote natural', 'Restaurante', 'Hamacas y palapas', 'Ideal para familias', 'Atención 10 de 10'];
+  $('#cinta').innerHTML = [...frasesCinta, ...frasesCinta, ...frasesCinta, ...frasesCinta].map(x => `<span>${x}</span>`).join('');
+
+  /* ---- Scroll: nav, liana, hojas que se abren, parallax, recorrido ---- */
+  const nav = $('#nav'), barra = $('#lianaBarra'), pajaro = $('#lianaPajaro'), heroFoto = $('#heroFoto');
+  const trazo = $('#trazo'), huella = $('#huella'), ruta = $('#ruta'), paradas = $$('.parada');
+  const largo = trazo.getTotalLength();
+  trazo.style.strokeDasharray = `10 14`;
+  const mascara = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  function pintaRuta(p){
+    trazo.style.strokeDashoffset = 0;
+    trazo.setAttribute('pathLength', 1);
+    trazo.style.strokeDasharray = `${p} 1`;
+    const pt = trazo.getPointAtLength(largo * p), svg = trazo.ownerSVGElement, r = svg.getBoundingClientRect();
+    huella.style.left = (pt.x / 1180 * r.width) + 'px'; huella.style.top = (pt.y / 760 * r.height) + 'px';
+    paradas.forEach(pa => pa.classList.toggle('ver', p >= +pa.dataset.p - .02));
+  }
+  function alBajar(){
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, p = Math.min(1, y / max);
+    nav.classList.toggle('solida', y > 60);
+    barra.style.width = (p * 100) + '%'; pajaro.style.left = `clamp(34px, ${p * 100}%, calc(100% - 34px))`; pajaro.classList.toggle('habla', p > .985);
+    if (y < innerHeight * 1.2){
+      heroFoto.style.transform = `scale(1.08) translateY(${y * .3}px)`;
+      hojasEl.forEach((h, i) => { const lado = parseFloat(hojas[i].x) < 50 ? -1 : 1; h.style.translate = `${lado * y * .35}px ${-y * .15}px`; });
+    }
+    if (!movil){
+      const r = ruta.getBoundingClientRect();
+      const avance = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (r.height)));
+      pintaRuta(avance);
+    }
+  }
+  addEventListener('scroll', alBajar, {passive: true}); alBajar();
+  if (boceto) pintaRuta(1);
+  if (movil){ const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('ver')), {threshold: .3}); paradas.forEach(p => boceto ? p.classList.add('ver') : o.observe(p)); }
+
+  /* ---- Aparecer ---- */
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target); } }), {threshold: .15});
+  $$('.ap').forEach((el, i) => { el.style.transitionDelay = (i % 4) * .08 + 's'; boceto ? el.classList.add('visto') : obs.observe(el); });
+
+  /* ---- Hojas que caen de vez en cuando ---- */
+  if (!boceto) setInterval(() => {
+    if (document.hidden) return;
+    const h = document.createElement('div'); h.className = 'cae';
+    h.innerHTML = `<svg viewBox="0 0 20 40"><path d="M10 0 C0 12 0 28 10 40 C20 28 20 12 10 0Z" fill="${['#3f9a45','#a6d36b','#2f7d3a','#ffc93c'][Math.random()*4|0]}"/></svg>`;
+    h.style.left = Math.random() * 100 + 'vw'; h.style.setProperty('--x', (Math.random() * 200 - 100) + 'px'); h.style.setProperty('--g', (Math.random() * 720 - 360) + 'deg');
+    h.style.animationDuration = (7 + Math.random() * 5) + 's';
+    document.body.appendChild(h); setTimeout(() => h.remove(), 13000);
+  }, 2600);
+
+  /* ---- Arma tu visita (se pueden combinar planes) ---- */
+  const ops = $$('.opcion');
+  ops.forEach(o => {
+    const out = o.querySelector('output');
+    const pon = n => { o.dataset.n = Math.max(0, Math.min(80, n)); out.textContent = o.dataset.n; o.classList.toggle('on', +o.dataset.n > 0); arma(); };
+    o.querySelector('.mas-op').onclick = () => pon(+o.dataset.n + 1);
+    o.querySelector('.menos-op').onclick = () => pon(+o.dataset.n - 1);
+    out.textContent = o.dataset.n;
+  });
+  const dia = $('#dia'), d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); dia.value = d.toISOString().slice(0, 10);
+  dia.onchange = arma; $('#comida').onchange = arma;
+  const caritas = ['🧑','👩','👦','👧','👨','👵','👴','🧒'];
+  const pesos = n => '$' + n.toLocaleString('es-MX');
+  function arma(){
+    const elegidos = ops.map(o => ({plan: o.dataset.plan, precio: +o.dataset.precio, n: +o.dataset.n})).filter(x => x.n > 0);
+    const cuantos = elegidos.reduce((a, x) => a + x.n, 0), total = elegidos.reduce((a, x) => a + x.n * x.precio, 0);
+    $('#cuantos').textContent = cuantos;
+    $('#planNombre').textContent = cuantos ? `${cuantos} ${cuantos === 1 ? 'persona' : 'personas'}` : 'Elige tu plan';
+    $('#personitas').innerHTML = Array.from({length: Math.min(cuantos, 12)}, (_, i) => `<i>${caritas[i % caritas.length]}</i>`).join('') + (cuantos > 12 ? `<i style="font-size:.85rem;font-weight:700">+${cuantos - 12}</i>` : '');
+    const fecha = dia.value ? new Date(dia.value + 'T12:00').toLocaleDateString('es-MX', {weekday: 'long', day: 'numeric', month: 'long'}) : 'por definir';
+    if (!cuantos){
+      $('#resumen').innerHTML = 'Agrega al menos una persona en alguno de los planes con el botón <b>+</b>.';
+      $('#enviar').removeAttribute('href'); $('#enviar').style.opacity = .5; return;
+    }
+    $('#enviar').style.opacity = '';
+    $('#resumen').innerHTML = `${fecha} · ${$('#comida').value}` +
+      `<ul class="desglose">${elegidos.map(x => `<li><span>${x.n} × ${x.plan}</span><b>${x.precio ? pesos(x.n * x.precio) : 'Gratis'}</b></li>`).join('')}</ul>` +
+      `<div class="total"><span>Total aprox.</span><strong>${pesos(total)}</strong></div><small>Incluye acceso a las amenidades · Niños de 5 años o menos no pagan</small>`;
+    const lineas = elegidos.map(x => x.precio ? `• ${x.n} ${x.n === 1 ? 'persona' : 'personas'} – ${x.plan} ($${x.precio} c/u) = ${pesos(x.n * x.precio)}` : `• ${x.n} ${x.n === 1 ? 'niño' : 'niños'} de 5 años o menos – Gratis`).join('\n');
+    const msg = `Hola, quiero visitar el Parque Pájaro Toh 🌴\n\n${lineas}\n• Total aprox.: ${pesos(total)} (${cuantos} ${cuantos === 1 ? 'persona' : 'personas'})\n• Día: ${fecha}\n• Comida: ${$('#comida').value}\n\n¿Me pueden confirmar disponibilidad? Gracias.`;
+    $('#enviar').href = `https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
+  }
+  arma();
+
+  /* ---- Galería arrastrable ---- */
+  const pista = $('#pista'); let abajo = false, x0 = 0, s0 = 0;
+  pista.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; abajo = true; x0 = e.clientX; s0 = pista.scrollLeft; pista.classList.add('arrastra'); });
+  addEventListener('pointerup', () => { abajo = false; pista.classList.remove('arrastra'); });
+  addEventListener('pointermove', e => { if (abajo) pista.scrollLeft = s0 - (e.clientX - x0); });
+  $('#izq').onclick = () => pista.scrollBy({left: -360, behavior: 'smooth'});
+  $('#der').onclick = () => pista.scrollBy({left: 360, behavior: 'smooth'});
+})();
+
+  /* ===== Menú ===== */
+  (() => {
+    const MENU = [
+      ['Entradas','🍟','', [['Papas a la francesa',70],['Papas gajo',80],['Alitas (10 pzs)',150],['Guacamole',90],['Guacamole con chicharrón',100]]],
+      ['Comidas','🍔','Pregunta por la especialidad del día.', [['Hamburguesa de pollo',90],['Hamburguesa de arrachera',100],['Pechuga a la plancha',150],['Empanizado de pescado',180],['Empanizado de puerco',180],['Empanizado de camarón',200],['Empanizado de pollo',150],['Ceviche de camarón',200],['Ceviche de pescado',180],['Ceviche mixto',200],['Coctel de camarón',200],['Poc-chuc',150,'Solo sábados y domingos'],['Costillas',180,'Solo sábados y domingos'],['Aguachile',200]]],
+      ['Cervezas','🍺','Bien frías, como debe ser.', [['Coronita, extra / cero',25],['XX Lager',40],['Ámbar especial',40],['Tecate light',40],['Tecate',40],['Indio',40],['Victoria',40],['Sol',40],['Superior',40],['Modelo especial',50],['Modelo negra',50],['Amstel Ultra',45],['Michelob',45],['Pacífico',45],['Bohemia',45],['Caribe Coolers',40],['Barrilito',26]]],
+      ['Cubetazos','🧊','5 piezas de medias.', [['Coronitas',160,'8 piezas de cuartas'],['XX Lager / Ámbar',165],['Tecate Light / Roja',150],['Indio',155],['Pacífico',190],['Sol',160],['Victoria',160],['Superior',150],['Barrilito',140]]],
+      ['Cócteles','🍹','Cócteles con carácter, momentos con estilo.', [['George de la Selva',95,'Solo en temporada de pitahaya'],['Paloma',80],['Old fashioned',90],['Mai Tai',80],['Manhattan',90],['Gin tonic',70],['Negroni',95],['Dry Martini',85],['Espresso Martini',90],['Sex on the Beach',80],['Mojito',80],['Mojito de fresa',80],['Whisky sour',90],['Penicilina',80],['Aperol Spritz',80],['Woo Woo',90],['Cosmopolitan',85],['Tequila Sunrise',80],['Margarita clásica',80],['Daiquirí clásico',80],['Daiquirí frutal',80],['Daiquirí frozen',80],['Pepinada con vodka',70],['Mexican',100],['Cuba libre',80],['Iguana tropical',75],['Beach',100],['Pantera rosa',80],['Carajillo',95],['Apple Mezcal',100],['Tinto de verano',70],['Copa de vino',90],['Miami Vice',80],['Moscow Mule',90],['Ojo rojo',60],['Piña colada',80],['Bull',80],['Bloody Mary',85],['Pitufo',60],['Long Island Iced Tea',95],['Lococo',80]]],
+      ['Sin alcohol','🥤','Mocktails y refrescos para toda la familia.', [['Limonada eléctrica',50],['Blueberry mojito',80],['Shirley Temple',50],['Sunrise',80],['Pepinada',50],['Agua',25],['Vaso de agua fresca',25,'Horchata, jamaica o tamarindo'],['Jarra de agua fresca',50,'Horchata, jamaica o tamarindo'],['Coca-Cola (500 ml)',30],['Cristal sabores',30]]]
+    ];
+    const tabs = document.getElementById('menuTabs'), lista = document.getElementById('menuLista');
+    tabs.innerHTML = MENU.map((m,i) => `<button type="button" data-i="${i}" class="${i?'':'on'}">${m[1]} ${m[0]}</button>`).join('');
+    function ver(i){
+      const m = MENU[i];
+      document.getElementById('menuTit').textContent = m[0];
+      document.getElementById('menuNota').textContent = m[2];
+      lista.innerHTML = m[3].map((x,j) => `<li style="animation-delay:${Math.min(j,14)*.03}s"><div><b>${x[0]}</b>${x[2] ? `<small>${x[2]}</small>` : ''}</div><span class="punt"></span><span class="precio">$${x[1]}</span></li>`).join('');
+      document.getElementById('menuWa').href = 'https://wa.me/529999962366?text=' + encodeURIComponent(`Hola, tengo una pregunta sobre el menú (${m[0]}) del Parque Pájaro Toh.`);
+    }
+    tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...tabs.children].forEach(x => x.classList.toggle('on', x === b)); ver(+b.dataset.i); });
+    ver(0);
+  })();
+</script>
+</body>
+</html>
