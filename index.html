@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parque Ecoturístico Cenote Pájaro Toh · Tecoh, Yucatán</title>
-<meta name="description" content="Parque ecoturístico en Tecoh, Yucatán: tres albercas en plena selva, cenote, restaurante, palapas y hamacas. Ideal para venir en familia.">
+<meta name="description" content="Cenote cerca de Mérida: parque ecoturístico en Tecoh, Yucatán, a 40 minutos de Mérida. Tres albercas en plena selva, cenote, restaurante, palapas y hamacas. Ideal para venir en familia.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,6 +255,21 @@
   .calif b{font-family:'Bricolage Grotesque';font-size:3rem}
 
   /* ===== VISÍTANOS ===== */
+  .desde{margin-top:4rem;background:var(--papel);border-radius:32px;padding:2.6rem;box-shadow:0 30px 60px -36px rgba(22,61,36,.45);position:relative;overflow:hidden}
+  .desde::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--lima);opacity:.25}
+  .desde h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--selva);line-height:1.1;position:relative}
+  .desde>p{max-width:46rem;margin:.8rem 0 1.6rem;position:relative}
+  .desde-datos{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem;position:relative}
+  .desde-datos span{background:var(--sol);color:var(--selva);font-weight:800;border-radius:99px;padding:.55rem 1.1rem}
+  .ruta-mr{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative;margin-bottom:2rem}
+  .ruta-mr::before{content:"";position:absolute;left:12%;right:12%;top:26px;height:4px;background:repeating-linear-gradient(90deg,var(--papaya) 0 14px,transparent 14px 26px)}
+  .mrp{text-align:center;position:relative}
+  .mrp i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto .7rem;border-radius:50%;background:#fff;border:4px solid var(--hoja);font-style:normal;font-size:1.5rem}
+  .mrp.fin i{background:var(--toh);border-color:var(--toh)}
+  .mrp b{display:block;color:var(--selva)}
+  .mrp small{display:block;font-size:.9rem;opacity:.8;line-height:1.35}
+  @media(max-width:760px){.desde::after{display:none}.desde{padding:1.8rem 1.3rem}.ruta-mr{grid-template-columns:1fr;gap:1.4rem;text-align:left}.ruta-mr::before{left:26px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:repeating-linear-gradient(var(--papaya) 0 14px,transparent 14px 26px)}.mrp{display:grid;grid-template-columns:56px 1fr;gap:1rem;align-items:center;text-align:left}.mrp i{margin:0}}
+  html{overflow-x:clip}body{overflow-x:clip}
   .visita{padding:7rem 0;background:var(--crema)}
   .visita-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;margin-top:2.5rem}
   .datos-v{display:grid;gap:1rem}
@@ -378,7 +393,7 @@
   <div class="hero-foto" id="heroFoto"></div>
   <div class="hojas" id="hojas"></div>
   <div class="hero-txt">
-    <span class="sello">🌴 Tecoh, Yucatán · a 50 min de Mérida</span>
+    <span class="sello">🌴 Tecoh, Yucatán · a 40 min de Mérida</span>
     <h1 id="titulo">Un día entero en plena <em>selva</em></h1>
     <p>Tres albercas rodeadas de palmeras, un cenote escondido bajo la tierra, hamacas a la sombra y comida rica. Ven con toda la familia.</p>
     <div class="hero-btns">
@@ -560,13 +575,25 @@
       <div class="datos-v">
         <div class="dv ap"><span class="ico">📍</span><div><b>Dirección</b><span>Calle 27 #150, Tecoh, Yucatán, C.P. 97820</span></div></div>
         <div class="dv ap"><span class="ico">🕙</span><div><b>Horario</b><span>Abrimos desde las 10:00 a.m. Escríbenos para confirmar el día de tu visita.</span></div></div>
-        <div class="dv ap"><span class="ico">🚗</span><div><b>Desde Mérida</b><span>Aproximadamente 50 minutos por la carretera a Tecoh. Estacionamiento accesible.</span></div></div>
+        <div class="dv ap"><span class="ico">🚗</span><div><b>Desde Mérida</b><span>Unos 39 km, de 40 a 50 minutos en auto por la carretera a Tecoh. Estacionamiento accesible. <a href="#desde-merida" style="color:var(--papaya);font-weight:700">Ver ruta</a></span></div></div>
         <div class="dv ap"><span class="ico">🎒</span><div><b>No olvides</b><span>Traje de baño, toalla, bloqueador biodegradable y muchas ganas de relajarte.</span></div></div>
       </div>
       <div class="mapa ap">
         <iframe src="https://maps.google.com/maps?q=20.7449067,-89.485755&z=14&output=embed" loading="lazy" title="Mapa Pájaro Toh"></iframe>
         <a class="btn btn-papaya" href="https://www.google.com/maps/dir/?api=1&destination=20.7449067,-89.485755" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
+    </div>
+    <div class="desde ap" id="desde-merida">
+      <h3>Cómo llegar desde Mérida al Cenote Pájaro Toh</h3>
+      <p>Si buscas un cenote cerca de Mérida para pasar el día en familia, estamos en Tecoh, a menos de una hora en auto. Aquí encuentras cenote, tres albercas en plena selva, restaurante, palapas y hamacas, todo en un solo lugar.</p>
+      <div class="desde-datos"><span>📏 Unos 39 km desde el centro</span><span>🚗 40 a 50 min en auto</span><span>🅿️ Estacionamiento</span></div>
+      <div class="ruta-mr">
+        <div class="mrp"><i>🏙️</i><div><b>Mérida</b><small>Sal hacia el sur por el Periférico</small></div></div>
+        <div class="mrp"><i>🛣️</i><div><b>Carretera</b><small>Sigue los letreros hacia Tecoh</small></div></div>
+        <div class="mrp"><i>🌳</i><div><b>Tecoh</b><small>Llega a la Calle 27</small></div></div>
+        <div class="mrp fin"><i>🐦</i><div><b>Pájaro Toh</b><small>Calle 27 #150, Tecoh</small></div></div>
+      </div>
+      <a class="btn btn-papaya" href="https://www.google.com/maps/dir/?api=1&origin=M%C3%A9rida%2C%20Yucat%C3%A1n&destination=20.7449067,-89.485755&travelmode=driving" target="_blank" rel="noopener">Ver la ruta desde Mérida en Google Maps</a>
     </div>
   </div>
 </section>
